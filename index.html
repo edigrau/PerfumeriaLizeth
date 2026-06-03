@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perfumería Lizeth</title>
+
+<style>
+:root{
+    --rosa:#f8a5c2;
+    --rosa-oscuro:#e84393;
+    --rosa-claro:#ffeaf3;
+    --blanco:#ffffff;
+    --gris:#555;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, Arial, sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#fffafc;
+}
+
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 8%;
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
+    z-index:1000;
+}
+
+.logo{
+    color:var(--rosa-oscuro);
+    font-size:28px;
+    font-weight:bold;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:20px;
+}
+
+nav a{
+    text-decoration:none;
+    color:#333;
+    font-weight:600;
+}
+
+.hero{
+    min-height:100vh;
+    background:linear-gradient(rgba(248,165,194,.8),rgba(248,165,194,.8)),
+    url('https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=1600&q=80');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:40px;
+}
+
+.hero-content{
+    max-width:900px;
+    color:white;
+}
+
+.hero h1{
+    font-size:4rem;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:1.2rem;
+    line-height:1.8;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:25px;
+    background:white;
+    color:var(--rosa-oscuro);
+    padding:15px 30px;
+    text-decoration:none;
+    border-radius:50px;
+    font-weight:bold;
+}
+
+section{
+    padding:80px 8%;
+}
+
+.titulo{
+    text-align:center;
+    color:var(--rosa-oscuro);
+    font-size:2.5rem;
+    margin-bottom:20px;
+}
+
+.descripcion{
+    max-width:900px;
+    margin:auto;
+    text-align:center;
+    line-height:1.8;
+    color:var(--gris);
+    margin-bottom:50px;
+}
+
+.catalogo{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+}
+
+.card h3{
+    color:var(--rosa-oscuro);
+    margin-bottom:10px;
+}
+
+.card p{
+    color:#555;
+    line-height:1.6;
+}
+
+.precio{
+    font-size:24px;
+    font-weight:bold;
+    margin:15px 0;
+}
+
+.card button{
+    width:100%;
+    border:none;
+    padding:12px;
+    background:var(--rosa-oscuro);
+    color:white;
+    cursor:pointer;
+    border-radius:10px;
+}
+
+.beneficios{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.beneficio{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 5px 10px rgba(0,0,0,.08);
+}
+
+.beneficio h3{
+    color:var(--rosa-oscuro);
+    margin-bottom:10px;
+}
+
+.carrito{
+    position:fixed;
+    right:15px;
+    bottom:15px;
+    width:320px;
+    background:white;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,.2);
+    padding:20px;
+    max-height:500px;
+    overflow:auto;
+}
+
+.carrito h2{
+    color:var(--rosa-oscuro);
+    margin-bottom:15px;
+}
+
+.carrito ul{
+    list-style:none;
+}
+
+.carrito li{
+    padding:8px 0;
+    border-bottom:1px solid #eee;
+}
+
+.total{
+    margin-top:15px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.finalizar{
+    width:100%;
+    margin-top:15px;
+    border:none;
+    background:#27ae60;
+    color:white;
+    padding:12px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.testimonios{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+}
+
+.testimonio{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+footer{
+    background:var(--rosa);
+    color:white;
+    text-align:center;
+    padding:40px;
+}
+
+.whatsapp{
+    position:fixed;
+    left:20px;
+    bottom:20px;
+    background:#25D366;
+    color:white;
+    text-decoration:none;
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+}
+
+@media(max-width:768px){
+    .hero h1{
+        font-size:2.5rem;
+    }
+
+    .carrito{
+        width:95%;
+        right:2.5%;
+    }
+
+    nav ul{
+        display:none;
+    }
+}
+</style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">Perfumería Lizeth</div>
+
+    <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#catalogo">Catálogo</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#testimonios">Opiniones</a></li>
+    </ul>
+</nav>
+
+<section class="hero" id="inicio">
+    <div class="hero-content">
+        <h1>Perfumería Lizeth</h1>
+
+        <p>
+            En Perfumería Lizeth ofrecemos fragancias exclusivas para hombres y mujeres.
+            Nuestro compromiso es brindar productos de excelente calidad, aromas duraderos
+            y atención personalizada para ayudarte a encontrar el perfume perfecto para
+            cada ocasión.
+        </p>
+
+        <a href="#catalogo" class="btn">Explorar Catálogo</a>
+    </div>
+</section>
+
+<section id="nosotros">
+    <h2 class="titulo">¿Por qué elegirnos?</h2>
+
+    <p class="descripcion">
+        Trabajamos con perfumes reconocidos mundialmente, seleccionados por su calidad,
+        elegancia y excelente fijación. Nuestro objetivo es que cada cliente encuentre
+        una fragancia que refleje su personalidad y estilo.
+    </p>
+
+    <div class="beneficios">
+        <div class="beneficio">
+            <h3>Productos Originales</h3>
+            <p>Fragancias reconocidas internacionalmente.</p>
+        </div>
+
+        <div class="beneficio">
+            <h3>Calidad Garantizada</h3>
+            <p>Aromas intensos y duraderos.</p>
+        </div>
+
+        <div class="beneficio">
+            <h3>Atención Personalizada</h3>
+            <p>Te ayudamos a elegir la mejor opción.</p>
+        </div>
+    </div>
+</section>
+
+<section id="catalogo">
+<h2 class="titulo">Nuestros Perfumes</h2>
+
+<div class="catalogo">
+
+<!-- PERFUME 1 -->
+<div class="card">
+<img src="s.jpg">
+<div class="card-content">
+<h3>Dior Sauvage</h3>
+<p>Fragancia masculina fresca y elegante con excelente duración.</p>
+<div class="precio">$120</div>
+<button onclick="agregarCarrito('Dior Sauvage',120)">Agregar al carrito</button>
+</div>
+</div>
+
+<!-- PERFUME 2 -->
+<div class="card">
+<img src="chanel.jpg">
+<div class="card-content">
+<h3>Bleu de Chanel</h3>
+<p>Perfume sofisticado ideal para eventos y uso diario.</p>
+<div class="precio">$130</div>
+<button onclick="agregarCarrito('Bleu de Chanel',130)">Agregar al carrito</button>
+</div>
+</div>
+
+<!-- PERFUME 3 -->
+<div class="card">
+<img src="aqua.jpg">
+<div class="card-content">
+<h3>Acqua di Giò</h3>
+<p>Inspirado en la frescura del mar Mediterráneo.</p>
+<div class="precio">$110</div>
+<button onclick="agregarCarrito('Acqua di Gio',110)">Agregar al carrito</button>
+</div>
+</div>
+
+<!-- PERFUME 4 -->
+<div class="card">
+<img src="one.jpg">
+<div class="card-content">
+<h3>1 Million</h3>
+<p>Aroma intenso y seductor para destacar.</p>
+<div class="precio">$115</div>
+<button onclick="agregarCarrito('1 Million',115)">Agregar al carrito</button>
+</div>
+</div>
+
+<!-- PERFUME 5 -->
+<div class="card">
+<img src="eros.jpg">
+<div class="card-content">
+<h3>Versace Eros</h3>
+<p>Perfume lleno de energía, fuerza y personalidad.</p>
+<div class="precio">$125</div>
+<button onclick="agregarCarrito('Versace Eros',125)">Agregar al carrito</button>
+</div>
+</div>
+
+<!-- PERFUME 6 -->
+<div class="card">
+<img src="girl.jpg">
+<div class="card-content">
+<h3>Good Girl</h3>
+<p>Elegancia y sensualidad en una sola fragancia.</p>
+<div class="precio">$118</div>
+<button onclick="agregarCarrito('Good Girl',118)">Agregar al carrito</button>
+</div>
+</div>
+
+<!-- PERFUME 7 -->
+<div class="card">
+<img src="belle.jpg">
+<div class="card-content">
+<h3>La Vie Est Belle</h3>
+<p>Dulce, femenina y sofisticada.</p>
+<div class="precio">$122</div>
+<button onclick="agregarCarrito('La Vie Est Belle',122)">Agregar al carrito</button>
+</div>
+</div>
+
+<!-- PERFUME 8 -->
+<div class="card">
+<img src="coco.jpg">
+<div class="card-content">
+<h3>Coco Mademoiselle</h3>
+<p>Una de las fragancias más famosas del mundo.</p>
+<div class="precio">$135</div>
+<button onclick="agregarCarrito('Coco Mademoiselle',135)">Agregar al carrito</button>
+</div>
+</div>
+
+<!-- PERFUME 9 -->
+<div class="card">
+<img src="jadore.jpg">
+<div class="card-content">
+<h3>J'adore</h3>
+<p>Delicada mezcla floral de lujo.</p>
+<div class="precio">$128</div>
+<button onclick="agregarCarrito('Jadore',128)">Agregar al carrito</button>
+</div>
+</div>
+
+<!-- PERFUME 10 -->
+<div class="card">
+<img src="crystal.jpg">
+<div class="card-content">
+<h3>Bright Crystal</h3>
+<p>Fresco, femenino y encantador.</p>
+<div class="precio">$105</div>
+<button onclick="agregarCarrito('Bright Crystal',105)">Agregar al carrito</button>
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="testimonios">
+<h2 class="titulo">Opiniones de Clientes</h2>
+
+<div class="testimonios">
+<div class="testimonio">
+⭐⭐⭐⭐⭐<br><br>
+Excelente atención y perfumes de gran calidad.
+</div>
+
+<div class="testimonio">
+⭐⭐⭐⭐⭐<br><br>
+Los aromas duran muchísimo tiempo.
+</div>
+
+<div class="testimonio">
+⭐⭐⭐⭐⭐<br><br>
+Muy recomendada, encontré mi fragancia favorita.
+</div>
+</div>
+</section>
+
+<footer>
+<h2>Perfumería Lizeth</h2>
+<p>Elegancia • Calidad • Distinción</p>
+<p>© 2026 Todos los derechos reservados</p>
+</footer>
+
+<div class="carrito">
+<h2>🛒 Mi Carrito</h2>
+<ul id="listaCarrito"></ul>
+
+<div class="total">
+Total: $<span id="total">0</span>
+</div>
+
+<button class="finalizar" onclick="finalizarCompra()">
+Finalizar Compra
+</button>
+</div>
+
+<a class="whatsapp" href="#">💬</a>
+
+<script>
+let total = 0;
+
+function agregarCarrito(nombre, precio){
+
+    const lista = document.getElementById("listaCarrito");
+
+    const item = document.createElement("li");
+    item.textContent = nombre + " - $" + precio;
+
+    lista.appendChild(item);
+
+    total += precio;
+
+    document.getElementById("total").textContent = total;
+}
+
+function finalizarCompra(){
+
+    if(total === 0){
+        alert("Tu carrito está vacío.");
+        return;
+    }
+
+    alert(
+        "Gracias por comprar en Perfumería Lizeth\\n\\n" +
+        "Esta es una compra simulada.\\n" +
+        "Total de la compra: $" + total
+    );
+}
+</script>
+
+</body>
+</html>
